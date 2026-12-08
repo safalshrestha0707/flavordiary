@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flavor Diary | Recipe Organizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="#">✳ flavor<span>diary</span></a>
+      <p class="label">YOUR KITCHEN</p>
+      <button class="nav active" data-view="all">
+        ▦ &nbsp; All recipes <b id="allCount">0</b></button
+      ><button class="nav" data-view="favorites">
+        ♡ &nbsp; Favourites <b id="favCount">0</b>
+      </button>
+      <p class="label">CATEGORIES</p>
+      <div id="categories">
+        <button class="nav active" data-cat="All">
+          ✦ &nbsp; All categories</button
+        ><button class="nav" data-cat="Breakfast">☀ &nbsp; Breakfast</button
+        ><button class="nav" data-cat="Lunch">🥗 &nbsp; Lunch</button
+        ><button class="nav" data-cat="Dinner">🍽 &nbsp; Dinner</button
+        ><button class="nav" data-cat="Dessert">🍰 &nbsp; Dessert</button
+        ><button class="nav" data-cat="Snacks">🥑 &nbsp; Snacks</button
+        ><button class="nav" data-cat="Drinks">🥤 &nbsp; Drinks</button>
+      </div>
+      <div class="side-note">
+        <b>✿ A little inspiration</b>
+        <p>
+          Good food brings people together. Keep your favourite moments close.
+        </p>
+      </div>
+      <small class="privacy">● Saved privately on this device</small>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" class="menu">☰</button
+        ><span>My kitchen / <b id="crumb">All recipes</b></span
+        ><span class="date" id="date"></span>
+      </header>
+      <section class="hero">
+        <div>
+          <small class="eyebrow">A HOME FOR EVERY CRAVING</small>
+          <h1>Every recipe tells<br /><i>a delicious story.</i></h1>
+          <p>
+            Collect the flavours you love, keep your kitchen organised, and find
+            your next favourite.
+          </p>
+          <button class="primary" id="heroAdd">＋ Add a recipe</button>
+        </div>
+        <div class="art">
+          <div class="plate">✿</div>
+          <div class="recipe-note">made with<strong>love</strong>♡</div>
+        </div>
+      </section>
+      <section class="stats">
+        <article>
+          <span>▤</span>
+          <div><b id="statTotal">0</b><small>Recipes saved</small></div>
+        </article>
+        <article>
+          <span>♡</span>
+          <div><b id="statFav">0</b><small>Favourites</small></div>
+        </article>
+        <article>
+          <span>◷</span>
+          <div><b id="statCats">0</b><small>Categories used</small></div>
+        </article>
+      </section>
+      <section class="collection">
+        <div class="section-head">
+          <div>
+            <small class="eyebrow">YOUR COLLECTION</small>
+            <h2 id="heading">Your recipes</h2>
+          </div>
+          <button class="outline" id="newRecipe">＋ New recipe</button>
+        </div>
+        <div class="tools">
+          <label class="search"
+            >⌕
+            <input
+              id="search"
+              placeholder="Search recipes or ingredients..."
+              type="search" /></label
+          ><select id="sort">
+            <option value="new">Recently added</option>
+            <option value="az">Name: A to Z</option>
+            <option value="quick">Quickest first</option>
+          </select>
+          <div class="backup-tools">
+            <button class="outline compact" id="exportBtn" type="button">
+              ↓ Export</button
+            ><button class="outline compact" id="importBtn" type="button">
+              ↑ Import</button
+            ><input
+              id="importFile"
+              type="file"
+              accept=".json,application/json"
+              hidden
+            />
+          </div>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip selected" data-chip="All">All</button
+          ><button class="chip" data-chip="Breakfast">Breakfast</button
+          ><button class="chip" data-chip="Lunch">Lunch</button
+          ><button class="chip" data-chip="Dinner">Dinner</button
+          ><button class="chip" data-chip="Dessert">Dessert</button
+          ><button class="chip" data-chip="Snacks">Snacks</button
+          ><button class="chip" data-chip="Drinks">Drinks</button>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" hidden>
+          <div>🍓</div>
+          <h3>Your recipe book is waiting</h3>
+          <p>Add your first recipe and start collecting delicious ideas.</p>
+          <button class="primary" id="emptyAdd">
+            ＋ Add your first recipe
+          </button>
+        </div>
+      </section>
+      <footer>
+        Made for the love of good food ✿<small
+          >Your recipes stay in this browser with Local Storage.</small
+        >
+      </footer>
+    </main>
+    <div class="backdrop" id="formBackdrop">
+      <section class="modal">
+        <div class="modal-head">
+          <div>
+            <small class="eyebrow">GROW YOUR COLLECTION</small>
+            <h2 id="formTitle">Add a new recipe</h2>
+          </div>
+          <button class="close" data-close="formBackdrop">×</button>
+        </div>
+        <form id="recipeForm">
+          <input id="rid" type="hidden" />
+          <div class="fields">
+            <label class="wide"
+              >Recipe name *<input
+                id="name"
+                required
+                maxlength="70"
+                placeholder="e.g. Creamy garlic pasta"
+            /></label>
+            <label
+              >Category *<select id="category">
+                <option>Breakfast</option>
+                <option>Lunch</option>
+                <option>Dinner</option>
+                <option>Dessert</option>
+                <option>Snacks</option>
+                <option>Drinks</option>
+                <option>Other</option>
+              </select></label
+            ><label
+              >Cuisine<input id="cuisine" placeholder="e.g. Italian, Nepali"
+            /></label>
+            <label
+              >Preparation time (mins)<input
+                id="prep"
+                type="number"
+                min="0"
+                placeholder="15" /></label
+            ><label
+              >Cooking time (mins)<input
+                id="cook"
+                type="number"
+                min="0"
+                placeholder="20" /></label
+            ><label
+              >Servings<input
+                id="servings"
+                type="number"
+                min="1"
+                value="2" /></label
+            ><label
+              >Difficulty<select id="difficulty">
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Advanced</option>
+              </select></label
+            >
+            <label class="wide"
+              >Recipe photo URL (optional)<input
+                id="image"
+                type="url"
+                placeholder="https://example.com/food-photo.jpg" /></label
+            ><label class="wide"
+              >Or upload a photo from your device<input
+                id="imageFile"
+                type="file"
+                accept="image/*" /><small
+                >Images are resized before saving to help conserve browser
+                storage.</small
+              ><img
+                id="imagePreview"
+                class="image-preview"
+                alt="Selected recipe preview"
+                hidden /></label
+            ><label class="wide"
+              >Short description<textarea
+                id="description"
+                rows="2"
+                placeholder="What makes this recipe special?"
+              ></textarea></label
+            ><label class="wide"
+              >Ingredients *
+              <small>One ingredient per line, including quantities.</small
+              ><textarea
+                id="ingredients"
+                rows="5"
+                required
+                placeholder="200g pasta&#10;2 cloves garlic&#10;½ cup cream"
+              ></textarea></label
+            ><label class="wide"
+              >Cooking instructions * <small>Each step on a new line.</small
+              ><textarea
+                id="instructions"
+                rows="5"
+                required
+                placeholder="Bring water to a boil.&#10;Cook the pasta.&#10;Prepare the sauce."
+              ></textarea></label
+            ><label class="wide"
+              >Personal notes (optional)<textarea
+                id="notes"
+                rows="2"
+                placeholder="Variations, tips, or memories..."
+              ></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="cancel" data-close="formBackdrop">
+              Cancel</button
+            ><button class="primary">Save recipe ↗</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="backdrop" id="detailBackdrop">
+      <section class="modal detail">
+        <button class="close detail-x" data-close="detailBackdrop">×</button>
+        <div id="detailContent"></div>
+      </section>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="flavorscript.js"></script>
+  </body>
+</html>
